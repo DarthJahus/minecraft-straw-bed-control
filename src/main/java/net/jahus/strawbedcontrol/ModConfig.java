@@ -46,20 +46,12 @@ public final class ModConfig {
 				}
 			} catch (Exception e) {
 				StrawBedControl.LOGGER.error("Failed to read config, recreating defaults.", e);
-				resetDefaults();
 				save();
 			}
 		} else {
-			resetDefaults();
 			save();
 			StrawBedControl.LOGGER.info("Created default configuration file.");
 		}
-	}
-
-	private static void resetDefaults() {
-		// ToDo: No need to reset defaults
-		breakChance = 1.0;
-		setSpawnPoint = false;
 	}
 
 	private static double clamp01(double v) {

@@ -10,6 +10,9 @@ public class StrawBedControl implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		ModConfig.loadOrCreate();
-		LOGGER.info("Straw Bed Control started (break_chance={})", ModConfig.breakChance);
+		LOGGER.info(
+				"Straw Bed Control started (break_chance={}, set_spawn_point={})",
+				ModConfig.breakChance, ModConfig.setSpawnPoint
+		);
 	}
 }

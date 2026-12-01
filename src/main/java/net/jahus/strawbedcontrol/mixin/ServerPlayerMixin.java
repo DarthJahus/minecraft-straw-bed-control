@@ -39,7 +39,10 @@ public abstract class ServerPlayerMixin {
         BlockPos pos = this.strawbedcontrol$sleepPos;
         this.strawbedcontrol$sleepPos = null;
         if (pos == null || forcefulWakeUp || !ModConfig.setSpawnPoint) {
-            // ToDo: optional or hardcoded forcefulWakeUp?
+            // optional or hardcoded forcefulWakeUp? we leave it hardcoded.
+            // if the player is woken by a mob or damage, no need to set the spawn point
+            // however, if the player exits the straw bed, this doesn't count and the spawn point is set
+            // should we prevent that? (by checking isSleepingLongEnough or similar)
             return;
         }
         // Check if it's a straw bed
