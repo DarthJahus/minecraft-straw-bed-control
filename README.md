@@ -1,12 +1,9 @@
 # Straw Bed Control
 
-Configurable straw bed behaviour: 
-break chance and whether to set the respawn point
-when waking up.
+Configurable straw bed behaviour: break chance and whether to set the respawn point when waking up.
 
 Server-side & singleplayer.  
 Clients do not need the mod.  
-Dependencies: Fabric API.
 
 ## Config
 

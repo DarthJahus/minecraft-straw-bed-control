@@ -5,6 +5,12 @@
 	"name": "Straw Bed Control",
 	"description": "Configurable straw bed break chance after sleep, and optional spawn-point setting.",
 	"authors": [ "Jahus" ],
+	"contact": {
+		"homepage": "https://mc.jahus.net/projects",
+		"sources": "https://github.com/DarthJahus/minecraft-straw-bed-control",
+		"issues": "https://github.com/DarthJahus/minecraft-straw-bed-control/issues"
+	},
+	"icon": "assets/strawbedcontrol/icon.png",
 	"license": "Apache-2.0",
 	"environment": "*",
 	"entrypoints": {
@@ -14,7 +20,6 @@
 	"depends": {
 		"fabricloader": ">=0.19.5",
 		"minecraft": "~26.3",
-		"java": ">=25",
-		"fabric-api": "*"
+		"java": ">=25"
 	}
 }
