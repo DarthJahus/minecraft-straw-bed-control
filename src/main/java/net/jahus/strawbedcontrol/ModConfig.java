@@ -16,6 +16,7 @@ public final class ModConfig {
 
 	/** Probability that a straw bed is destroyed after leaving sleep (0: never, 1: always, like Vanilla). */
 	public static double breakChance = 1.0;
+	public static boolean setSpawnPoint = false;
 
 	private ModConfig() {}
 
@@ -27,6 +28,12 @@ public final class ModConfig {
 
 				if (json.has("break_chance")) {
 					breakChance = clamp01(json.get("break_chance").getAsDouble());
+				} else {
+					needsUpdate = true;
+				}
+
+				if (json.has("set_spawn_point")) {
+					setSpawnPoint = json.get("set_spawn_point").getAsBoolean();
 				} else {
 					needsUpdate = true;
 				}
@@ -50,7 +57,9 @@ public final class ModConfig {
 	}
 
 	private static void resetDefaults() {
+		// ToDo: No need to reset defaults
 		breakChance = 1.0;
+		setSpawnPoint = false;
 	}
 
 	private static double clamp01(double v) {
@@ -61,6 +70,7 @@ public final class ModConfig {
 	private static void save() {
 		JsonObject json = new JsonObject();
 		json.addProperty("break_chance", breakChance);
+		json.addProperty("set_spawn_point", setSpawnPoint);
 
 		CONFIG_FILE.getParentFile().mkdirs();
 		try (FileWriter writer = new FileWriter(CONFIG_FILE)) {

@@ -4,7 +4,8 @@
 	"package": "net.jahus.strawbedcontrol.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
-		"StrawBedBlockMixin"
+		"StrawBedBlockMixin",
+		"ServerPlayerMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
