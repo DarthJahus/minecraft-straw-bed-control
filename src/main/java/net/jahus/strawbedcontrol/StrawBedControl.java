@@ -1,14 +1,16 @@
 package net.jahus.strawbedcontrol;
 
-import net.fabricmc.api.ModInitializer;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.common.Mod;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-public class StrawBedControl implements ModInitializer {
+@Mod(StrawBedControl.MOD_ID)
+public class StrawBedControl {
+	public static final String MOD_ID = "strawbedcontrol";
 	public static final Logger LOGGER = LoggerFactory.getLogger("StrawBedControl");
 
-	@Override
-	public void onInitialize() {
+	public StrawBedControl(IEventBus modBus) {
 		ModConfig.loadOrCreate();
 		LOGGER.info(
 				"Straw Bed Control started (break_chance={}, set_spawn_point={})",
