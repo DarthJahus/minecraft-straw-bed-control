@@ -2,17 +2,17 @@ package net.jahus.strawbedcontrol.mixin;
 
 import net.jahus.strawbedcontrol.ModConfig;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.StrawBedBlock;
+import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/**
- * Vanilla straw beds always call {@code destroyOnLeave} after sleep.
- * We cancel that when the configured break chance roll fails (or chance is 0).
- */
 @Mixin(StrawBedBlock.class)
 public abstract class StrawBedBlockMixin {
 
@@ -25,9 +25,15 @@ public abstract class StrawBedBlockMixin {
 		if (level.isClientSide()) {
 			return;
 		}
-		// break_chance 1.0 : always allow vanilla destroy; 0.0 : never destroy
 		if (level.getRandom().nextDouble() >= ModConfig.breakChance) {
 			ci.cancel();
 		}
+	}
+
+	// Forge only: IForgeBlock#isBed defaults to "instanceof BedBlock", which excludes StrawBedBlock
+	// (it extends AbstractBedBlock). LivingEntity#stopSleeping and #getBedOrientation depend on it.
+	@Unique
+    public boolean isBed(BlockState state, BlockGetter level, BlockPos pos, Entity sleeper) {
+		return true;
 	}
 }
